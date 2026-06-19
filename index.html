@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiFinans | Kurumsal Finansal Analiz & Strateji Merkezi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060A14; --surface: #0E1629; --accent: #D4AF37; --text: #F8FAFC; --text-dim: #94A3B8; --border: #1E293B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        
+        /* HEADER */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: rgba(6, 10, 20, 0.9); backdrop-filter: blur(15px);
+            position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .logo-box { display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit; }
+        .logo-img { height: 45px; width: auto; filter: drop-shadow(0 0 5px var(--accent)); }
+        .logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
+        .logo-text span { color: var(--accent); }
+
+        nav a { color: var(--text-dim); text-decoration: none; margin-left: 2rem; font-size: 0.85rem; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .cta-btn { border: 1px solid var(--accent); padding: 0.6rem 1.4rem; border-radius: 4px; color: var(--accent); }
+        .cta-btn:hover { background: var(--accent); color: var(--bg); }
+
+        /* HERO */
+        .hero {
+            height: 100vh; display: flex; align-items: center; padding: 0 10%;
+            background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+        }
+        .hero-inner { max-width: 800px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 2rem; font-weight: 800; }
+        .hero h1 span { color: var(--accent); display: block; }
+        .hero p { font-size: 1.2rem; color: var(--text-dim); max-width: 600px; margin-bottom: 3rem; }
+
+        /* SERVICES GRID (KAPSAMLI) */
+        section { padding: 8rem 10%; border-bottom: 1px solid var(--border); }
+        .section-label { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 1rem; display: block; }
+        .section-title { font-size: 2.8rem; margin-bottom: 4rem; }
+
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; }
+        .service-card {
+            background: var(--surface); padding: 4rem 2.5rem; border-radius: 12px;
+            border: 1px solid var(--border); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover { border-color: var(--accent); transform: translateY(-10px); background: #131D36; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #fff; border-left: 3px solid var(--accent); padding-left: 15px; }
+        .service-card ul { list-style: none; color: var(--text-dim); font-size: 0.95rem; }
+        .service-card li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; }
+        .service-card li::before { content: '→'; color: var(--accent); }
+
+        /* METHODOLOGY (AI + HUMAN) */
+        .method { background: #080D18; position: relative; overflow: hidden; }
+        .method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 4rem; }
+        .step { background: rgba(255,255,255,0.02); padding: 2.5rem; border-radius: 8px; border: 1px dashed var(--border); }
+        .step-num { font-size: 0.8rem; color: var(--accent); margin-bottom: 1rem; font-weight: 800; }
+        .step h4 { margin-bottom: 1rem; color: #fff; }
+
+        /* TRUST FOOTER */
+        footer { padding: 5rem 10%; display: flex; justify-content: space-between; align-items: flex-start; }
+        .footer-brand h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .footer-brand p { color: var(--text-dim); font-size: 0.9rem; max-width: 300px; }
+        .footer-links div { margin-bottom: 1.5rem; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; display: block; margin-bottom: 0.5rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* ANIMATIONS */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.8rem; }
+            .method-steps { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#top" class="logo-box">
+            <img src="optifinans-logo.png" alt="OptiFinans Logo" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-text">OPTI<span>FINANS</span></div>
+        </a>
+        <nav>
+            <a href="#expertise">Hizmet Alanları</a>
+            <a href="#method">Metodoloji</a>
+            <a href="#education">Eğitim & Danışmanlık</a>
+            <a href="mailto:info@optifinans.com?subject=OptiFinans Analiz Talebi" class="cta-btn">Toplantı Talebi</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <span class="section-label" style="margin-bottom: 2rem;">Data-Driven Intelligence</span>
+            <h1>Yüksek Hassasiyetli <span>Finansal Mühendislik</span></h1>
+            <p>OptiFinans, ham veriyi yapay zeka ile işleyip stratejik bir akla dönüştüren, şirket değerlemesinden performans yönetimine kadar geniş bir spektrumda analiz sunan butik bir finans merkezidir.</p>
+            <div style="margin-top: 3rem;">
+                <a href="#expertise" style="text-decoration: none; color: #000; background: var(--accent); padding: 1rem 2.5rem; border-radius: 4px; font-weight: 700; font-size: 0.9rem;">Süreçleri İncele</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="reveal">
+        <span class="section-label">Expertise Modules</span>
+        <h2 class="section-title">Derinlemesine Finansal Analiz</h2>
+        
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Şirket Değerleme</h3>
+                <ul>
+                    <li>İndirgenmiş Nakit Akımları (DCF)</li>
+                    <li>Emsal Analizi & Piyasa Çarpanları</li>
+                    <li>İçsel Değer (Intrinsic Value) Hesaplamaları</li>
+                    <li>Yatırım Getirisi (ROI) Projeksiyonları</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Performans Yönetimi</h3>
+                <ul>
+                    <li>EBITDA & Karlılık Analizi</li>
+                    <li>Serbest Nakit Akışı (FCF) İzleme</li>
+                    <li>Bütçe Planlama & Varyans Analizi</li>
+                    <li>Finansal Sağlık Check-up Raporları</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <h3>Yapay Zeka Analizi</h3>
+                <ul>
+                    <li>Anomali Tespiti & Risk Yönetimi</li>
+                    <li>Piyasa Trendleri Korelasyon Analizi</li>
+                    <li>AI Destekli Tahminleme Modelleri</li>
+                    <li>Hızlı Veri Madenciliği (Data Mining)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="method" class="method reveal">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title">Hangi Noktada Ayrılıyoruz?</h2>
+        <p style="color: var(--text-dim); max-width: 800px;">Biz yazılım desteği sunan bir teknoloji firması değiliz. Biz, veriyi en gelişmiş araçlarla "analiz eden" ve bu veriden **stratejik yol haritası** çıkaran teknik bir destek ünitesiyiz.</p>
+        
+        <div class="method-steps">
+            <div class="step">
+                <div class="step-num">01 / ENTEGRASYON</div>
+                <h4>Veri Toplama</h4>
+                <p>Karmaşık finansal tablolarınızı dijital ve güvenli bir şekilde analiz havuzuna dahil ediyoruz.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02 / AI PROCESSING</div>
+                <h4>Kuantitatif Taramalar</h4>
+                <p>Yapay zeka modellerimiz veriyi milyonlarca parametreyle tarayarak anomalileri bulur.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03 / STRATEJİK YORUM</div>
+                <h4>Uzman Muhakemesi</h4>
+                <p>Algoritmik sonuçlar, sektör tecrübesine sahip uzmanlarımız tarafından rafine edilir.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">04 / AKSİYON</div>
+                <h4>Uygulanabilir Strateji</h4>
+                <p>Yönetim kuruluna sunulmaya hazır, net aksiyon planları içeren final raporu.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="reveal">
+        <span class="section-label">Full Spectrum</span>
+        <h2 class="section-title">Eğitim, Danışmanlık ve Aracılık</h2>
+        <div class="service-grid">
+            <div class="service-card" style="border-style: dashed;">
+                <h3>Finansal Eğitimler</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">Şirket ekiplerinizin finansal okuryazarlığını artırıyor, sunduğumuz analizleri okuma ve yönetme kabiliyetlerini geliştiriyoruz.</p>
+            </div>
+            <div class="service-card" style="border-style: dashed;">
+                <h3>Yönetim Danışmanlığı</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">Analiz çıktılarını sadece rapor olarak bırakmıyor, operasyonel süreçlerinize entegre edecek danışmanlık desteği sağlıyoruz.</p>
+            </div>
+            <div class="service-card" style="border-style: dashed;">
+                <h3>Aracılık Hizmetleri</h3>
+                <p style="color: var(--text-dim); margin-top: 1rem;">Finansmana erişim, sermaye yapısının güçlendirilmesi ve stratejik ortaklık süreçlerinde teknik aracılık sağlıyoruz.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">
+            <h2>OPTI<span>FINANS</span></h2>
+            <p>Küresel piyasalarda (BIST, US, EU, ASIA) teknik donanımlı analiz ve stratejik danışmanlık merkezi.</p>
+        </div>
+        <div class="footer-links">
+            <div>
+                <a href="#top">Ana Sayfa</a>
+                <a href="#expertise">Analiz Alanları</a>
+                <a href="#method">Metodoloji</a>
+            </div>
+            <div>
+                <a href="mailto:info@optifinans.com">info@optifinans.com</a>
+                <p style="color: var(--text-dim); font-size: 0.8rem; margin-top: 1rem;">Bakırköy, İstanbul</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
